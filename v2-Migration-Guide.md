@@ -58,4 +58,6 @@ Warning: Flog v2 is currently in alpha.
 
 ## New Features/Fixes
 
-Flog v2 has many new features and fixes, which will be detailed in the full release notes when it exits alpha.
+Flog v2 has many new features and fixes.
+A full list of new features and fixes will be included when v2 is released.
+See `:help vim-flog` for all current features.
