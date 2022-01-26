@@ -38,6 +38,7 @@ Warning: Flog v2 is currently in alpha.
 
 - `g:flog_default_arguments`/`g:flog_permanent_default_arguments` are now `g:flog_default_opts`/`g:flog_permanent_default_opts`
   - Options no longer have the `no_` prefix, ex: `{ 'no_merges': v:true }` is now `{ 'merges': v:false }`
+- `g:flog_enable_status` is now required to set `b:flog_status_summary` for statuslines
 - `g:flog_build_log_command_fn` is no longer supported since Flog builds the log graph itself
 - `g:flog_use_ansi_esc` is no longer supported since branch highlighting is more accurate
 
