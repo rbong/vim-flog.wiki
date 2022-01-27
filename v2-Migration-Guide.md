@@ -17,6 +17,7 @@ Warning: Flog v2 is currently in alpha.
 - [LuaJIT 2.1](https://luajit.org/) must be installed on your system
   - Flog will check for the `luajit` executable
   - You can specify the path to the executable yourself with `g:flog_lua_bin`
+  - If you have compiled Vim with LuaJIT 2.1, you can use `let g:flog_use_internal_lua = 1`
 
 ## Installation
 
