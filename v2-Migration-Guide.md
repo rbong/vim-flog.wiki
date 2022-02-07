@@ -45,9 +45,9 @@ Warning: Flog v2 is currently in alpha.
 
 ## Updated Functions
 
-- `flog#run_command()` is now `flog#exec()`
-- `flog#run_tmp_command()` is now `flog#exec_tmp()`
-- `flog#run_raw_command()` is now `flog#exec_raw()`
+- `flog#run_command()` is now `flog#Exec()`
+- `flog#run_tmp_command()` is now `flog#ExecTmp()`
+- `flog#run_raw_command()` is now `flog#ExecRaw()`
 - The internal Flog API has been restructured
   - Most functions will not give deprecation warnings since v2 is a complete refactor
   - Please see [ftplugin/floggraph.vim](https://github.com/rbong/vim-flog/blob/dev/ftplugin/floggraph.vim) for updated examples
