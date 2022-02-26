@@ -23,11 +23,17 @@ Warning: Flog v2 is currently in alpha.
 
 - Switch to the `v2` branch, ex: `Plug 'rbong/vim-flog', { 'branch': 'v2' }`
 
+## Updated Args
+
+- The preferred arg for `-sort=` is now `-order=`. Everywhere that refers to "sort" now uses "order" instead.
+
 ## Updated Mappings
 
 - `)`/`(` are now separate bindings from `<C-N>`/`<C-P>`. They jump to commits without opening them
 - `]r`/`[r` no longer open the commit by default
 - `cot` now defaults to `col`, to avoid confusion with `git checkout -t`
+- `gss` now defaults to `goo`. Similarly, `gsd`/`gsa`/`gst` now default to `god`/`goa`/`got`
+- `go` now defaults to `gcg`
 
 ## Updated Commands
 
