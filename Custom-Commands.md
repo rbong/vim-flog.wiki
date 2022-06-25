@@ -91,7 +91,7 @@ This is the default behavior in v2.
 
 ### Enable Diff Links For `git diff` Subcommands
 
-Fugitive has a problem with diff links when running any `git diff` subcommand: see https://github.com/rbong/vim-flog/issues/82
+Fugitive has a problem with diff links when running any `git diff` subcommand: see [this related issue](https://github.com/rbong/vim-flog/issues/82).
 
 This is a workaround for that behavior.
 
