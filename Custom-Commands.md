@@ -98,15 +98,15 @@ This is a workaround for that behavior.
 **v1**
 
 ```vim
-autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#run_tmp_command('vertical belowright Git show HEAD %h')<CR>
-autocmd FileType floggraph vno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#run_tmp_command("vertical belowright Git show %(h'>) %(h'<)")<CR>
-autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitLastCommitRight) :<C-U> call flog#run_tmp_command("vertical belowright Git show %(h'!) %H")<CR>
+autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#ExecTmp('vertical belowright Git show HEAD %h')<CR>
+autocmd FileType floggraph vno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#ExecTmp("vertical belowright Git show %(h'>) %(h'<)")<CR>
+autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitLastCommitRight) :<C-U> call flog#ExecTmp("vertical belowright Git show %(h'!) %H")<CR>
 ```
 
 **v2**
 
 ```vim
-autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#ExecTmp('vertical belowright Git show HEAD %h', 0, 0)<CR>
-autocmd FileType floggraph vno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#ExecTmp("vertical belowright Git show %(h'>) %(h'<)", 0, 0)<CR>
-autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitLastCommitRight) :<C-U> call flog#ExecTmp("vertical belowright Git show %(h'!) %H", 0, 0)<CR>
+autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#run_tmp_command('vertical belowright Git show HEAD %h', 0, 0)<CR>
+autocmd FileType floggraph vno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#run_tmp_command("vertical belowright Git show %(h'>) %(h'<)", 0, 0)<CR>
+autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitLastCommitRight) :<C-U> call flog#run_tmp_command("vertical belowright Git show %(h'!) %H", 0, 0)<CR>
 ```
