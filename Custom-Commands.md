@@ -16,6 +16,7 @@ augroup END
 ```vim
 augroup flog
   autocmd FileType floggraph nno <buffer> x :<C-U>call flog#Exec('command goes here')<CR>
+  autocmd FileType floggraph nno <buffer> x :<C-U>exec flog#Format('command goes here')<CR>
   " etc.
 augroup END
 ```
@@ -36,7 +37,7 @@ autocmd FileType floggraph nno <buffer> cf :<C-U>call flog#run_command('Git comm
 **v2**
 
 ```vim
-autocmd FileType floggraph nno <buffer> cf :<C-U>call flog#Exec('Git commit -m "fixup! %h"', 0, 1)<CR>
+autocmd FileType floggraph nno <buffer> cf :<C-U>exec flog#Format('Floggit -u commit -m "fixup! %h"')<CR>
 ```
 
 ### Reset to Commit
@@ -53,8 +54,8 @@ autocmd FileType floggraph nno <buffer> cV :<C-U>call flog#run_command("Git rese
 **v2**
 
 ```vim
-autocmd FileType floggraph nno <buffer> cv :<C-U>call flog#Exec("Git reset --mixed %h", 0, 1)<CR>
-autocmd FileType floggraph nno <buffer> cV :<C-U>call flog#Exec("Git reset --hard %h", 0, 1)<CR>
+autocmd FileType floggraph nno <buffer> cv :<C-U>exec flog#Format("Floggit -u reset --mixed %h")<CR>
+autocmd FileType floggraph nno <buffer> cV :<C-U>exec flog#Format("Floggit -u reset --hard %h")<CR>
 ```
 
 ### Merge with --no-ff
@@ -70,7 +71,7 @@ autocmd FileType floggraph nno <buffer> cm :<C-U>call flog#run_command('Git merg
 **v2**
 
 ```vim
-autocmd FileType floggraph nno <buffer> cm :<C-U>call flog#Exec('Git merge %l --no-ff', 0, 1)<CR>
+autocmd FileType floggraph nno <buffer> cm :<C-U>exec flog#Format('Floggit -u merge %l --no-ff')<CR>
 ```
 
 ### Disable Split While Jumping Refs
@@ -106,7 +107,7 @@ autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitLastCommit
 **v2**
 
 ```vim
-autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#ExecTmp('vertical belowright Git show HEAD %h', 0, 0)<CR>
-autocmd FileType floggraph vno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>call flog#ExecTmp("vertical belowright Git show %(h'>) %(h'<)", 0, 0)<CR>
-autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitLastCommitRight) :<C-U> call flog#ExecTmp("vertical belowright Git show %(h'!) %H", 0, 0)<CR>
+autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>exec flog#Format('vertical belowright Floggit -t show HEAD %h')<CR>
+autocmd FileType floggraph vno <buffer> <silent> <Plug>(FlogVDiffSplitRight) :<C-U>exec flog#Format("vertical belowright Floggit -t show %(h'>) %(h'<)")<CR>
+autocmd FileType floggraph nno <buffer> <silent> <Plug>(FlogVDiffSplitLastCommitRight) :<C-U> exec flog#Format("vertical belowright Floggit -t show %(h'!) %H")<CR>
 ```
