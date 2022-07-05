@@ -12,9 +12,8 @@ Warning: Flog v2 is currently in alpha.
 
 ## Prerequisites
 
-- Vim 8 is required for the alpha
-  - Neovim will be supported in the full release
-- [LuaJIT 2.1](https://luajit.org/) must be installed on your system
+- Vim 8/9/Neovim is required for the alpha
+- [LuaJIT 2.1](https://luajit.org/) must be installed on your system if you are using Vim 8/9
   - Flog will check for the `luajit` executable
   - You can specify the path to the executable yourself with `g:flog_lua_bin`
   - If you have compiled Vim with LuaJIT 2.1, you can use `let g:flog_use_internal_lua = 1`
@@ -40,6 +39,12 @@ Warning: Flog v2 is currently in alpha.
 - `Flogjump` is no longer present for optimization reasons
   - For commits in the current window, use `/`/`?`
   - For commits not in the current window, use `Flogsetargs -rev=...`
+- `Floggit` now supports flags
+  - `--focus`/`-f`: keep focus
+  - `--update`/`-u`: update graph buffer
+  - `--tmp`/`-t`: use temporary side window
+- `Floggit` now uses `!` to mean `Git!` (run commands in background) instead of opening in a temporary window
+  - Use `t`/`--tmp` to run in a temporary window
 
 ## Updated Settings
 
@@ -51,9 +56,15 @@ Warning: Flog v2 is currently in alpha.
 
 ## Updated Functions
 
-- `flog#run_command()` is now `flog#Exec()`
-- `flog#run_tmp_command()` is now `flog#ExecTmp()`
-- `flog#run_raw_command()` is now `flog#ExecRaw()`
+- `flog#run_command()`, `flog#run_tmp_command()`, and `flog#run_raw_command()` are deprecated
+  - Use `flog#Exec()` to run commands
+    - The arguments are the same as `flog#run_command()`
+    - Does not format commands
+  - Use `flog#ExecTmp()` to run commands in side windows
+    - The arguments are the same as `flog#run_tmp_command()`
+    - Does not format commands
+  - Use `flog#Format()` to format commands
+  - `:Floggit` now has many capabilities of `flog#Exec()` through flags (see [Updated Commands](#updated-commands))
 - The internal Flog API has been restructured
   - Most functions will not give deprecation warnings since v2 is a complete refactor
   - Please see [ftplugin/floggraph.vim](https://github.com/rbong/vim-flog/blob/dev/ftplugin/floggraph.vim) for updated examples
