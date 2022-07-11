@@ -41,7 +41,7 @@ Warning: Flog v2 is currently in alpha.
   - For commits not in the current window, use `Flogsetargs -rev=...`
 - `Floggit` now supports flags
   - `--focus`/`-f`: keep focus
-  - `--update`/`-u`: update graph buffer
+  - `--static`/`-s`: prevent updating graph buffer
   - `--tmp`/`-t`: use temporary side window
 - `Floggit` now uses `!` to mean `Git!` (run commands in background) instead of opening in a temporary window
   - Use `t`/`--tmp` to run in a temporary window
@@ -58,10 +58,12 @@ Warning: Flog v2 is currently in alpha.
 
 - `flog#run_command()`, `flog#run_tmp_command()`, and `flog#run_raw_command()` are deprecated
   - Use `flog#Exec()` to run commands
-    - The arguments are the same as `flog#run_command()`
+    - The third argument is now inverted (don't update the graph buffer instead of update it)
+    - The other arguments are the same as `flog#run_command()`
     - Does not format commands
   - Use `flog#ExecTmp()` to run commands in side windows
-    - The arguments are the same as `flog#run_tmp_command()`
+    - The third argument is now inverted
+    - The other arguments are the same as `flog#run_tmp_command()`
     - Does not format commands
   - Use `flog#Format()` to format commands
   - `:Floggit` now has many capabilities of `flog#Exec()` through flags (see [Updated Commands](#updated-commands))
