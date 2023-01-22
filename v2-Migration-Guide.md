@@ -2,25 +2,25 @@ This guide describes how to switch from Flog v1 to v2.
 
 For some changes, but not all, you will receive deprecation warnings when using v1-only interfaces.
 
-Warning: Flog v2 is currently in alpha.
+## Overview
 
-## Major New Features
+### Major New Features
 
 - Flog now draws the graph branches itself
 - Flog is now faster
 - Branch and commit highlighting is now more accurate
 
-## Prerequisites
+### Prerequisites
 
-- Vim 8/9/Neovim is required for the alpha
+- Vim 8/9/Neovim is required
 - [LuaJIT 2.1](https://luajit.org/) must be installed on your system if you are using Vim 8/9
   - Flog will check for the `luajit` executable
   - You can specify the path to the executable yourself with `g:flog_lua_bin`
   - If you have compiled Vim with LuaJIT 2.1, you can use `let g:flog_use_internal_lua = 1`
 
-## Installation
+### Installation
 
-- Switch to the `v2` branch, ex: `Plug 'rbong/vim-flog', { 'branch': 'v2' }`
+- Install Flog normally, ex: `Plug 'rbong/vim-flog'`
 
 ## Updated Args
 
@@ -77,8 +77,13 @@ Warning: Flog v2 is currently in alpha.
 - `FlogTmpCmdBufferSetup` is now `FlogTmpSideWinSetup`
 - `FlogNonTmpCmdBufferSetup` is now `FlogNonTmpSideWinSetup`
 
-## New Features/Fixes
+## Other Additions
 
-Flog v2 has many new features and fixes.
-A full list of new features and fixes will be included when v2 is released.
+* Syntax highlighting is now better looking and faster
+* There is now a public and private API. For the full public API, see `:help flog-functions`
+* Flog will now automatically run `git commit-graph write` the first time it is opened in a repo. See also `:help g:flog_write_commit_graph`
+* Added the `:Flog -no-graph` option to not draw any graph
+* Added the binding `^` (`<Plug>(FlogJumpToCommitCol)`) to jump between the visual column containing the branch of the highlighted commit and the commit details
+* Added syntax highlighting and completion for more date formats
+
 See `:help flog` for all current features.
