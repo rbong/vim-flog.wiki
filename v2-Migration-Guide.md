@@ -77,6 +77,10 @@ For some changes, but not all, you will receive deprecation warnings when using 
 - `FlogTmpCmdBufferSetup` is now `FlogTmpSideWinSetup`
 - `FlogNonTmpCmdBufferSetup` is now `FlogNonTmpSideWinSetup`
 
+## Other Deprecations
+
+- AnsiEsc is not currently supported in v2.
+
 ## Other Additions
 
 * Syntax highlighting is now better looking and faster
