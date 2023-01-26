@@ -37,7 +37,7 @@ autocmd FileType floggraph nno <buffer> cf :<C-U>call flog#run_command('Git comm
 **v2**
 
 ```vim
-autocmd FileType floggraph nno <buffer> cf :<C-U>exec flog#Format('Floggit -u commit -m "fixup! %h"')<CR>
+autocmd FileType floggraph nno <buffer> cf :<C-U>exec flog#Format('Floggit commit -m "fixup! %h"')<CR>
 ```
 
 ### Reset to Commit
@@ -54,8 +54,8 @@ autocmd FileType floggraph nno <buffer> cV :<C-U>call flog#run_command("Git rese
 **v2**
 
 ```vim
-autocmd FileType floggraph nno <buffer> cv :<C-U>exec flog#Format("Floggit -u reset --mixed %h")<CR>
-autocmd FileType floggraph nno <buffer> cV :<C-U>exec flog#Format("Floggit -u reset --hard %h")<CR>
+autocmd FileType floggraph nno <buffer> cv :<C-U>exec flog#Format("Floggit reset --mixed %h")<CR>
+autocmd FileType floggraph nno <buffer> cV :<C-U>exec flog#Format("Floggit reset --hard %h")<CR>
 ```
 
 ### Merge with --no-ff
@@ -71,7 +71,7 @@ autocmd FileType floggraph nno <buffer> cm :<C-U>call flog#run_command('Git merg
 **v2**
 
 ```vim
-autocmd FileType floggraph nno <buffer> cm :<C-U>exec flog#Format('Floggit -u merge %l --no-ff')<CR>
+autocmd FileType floggraph nno <buffer> cm :<C-U>exec flog#Format('Floggit merge %l --no-ff')<CR>
 ```
 
 ### Disable Split While Jumping Refs
@@ -95,9 +95,9 @@ This is the default behavior in v2.
 
 **v2**
 
-Use `cuo` to set the selected branch's upstream to `origin`. Use `cu<Space>` to populate the command line with `Floggit -u branch --set-upstream<Space>`.
+Use `cuo` to set the selected branch's upstream to `origin`. Use `cu<Space>` to populate the command line with `Floggit branch --set-upstream<Space>`.
 
 ```vim
-au FileType floggraph nno <buffer> cuo :<C-U>exec flog#Format("Floggit -u branch --set-upstream origin %b")<CR>
-au FileType floggraph nno <buffer> cu<Space> :<C-U>Floggit -u branch --set-upstream<Space>
+au FileType floggraph nno <buffer> cuo :<C-U>exec flog#Format("Floggit branch --set-upstream origin %b")<CR>
+au FileType floggraph nno <buffer> cu<Space> :<C-U>Floggit branch --set-upstream<Space>
 ```
