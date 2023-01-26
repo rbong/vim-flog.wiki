@@ -89,3 +89,15 @@ autocmd FileType floggraph nno <buffer> <silent> [r :<C-U>call flog#previous_ref
 **v2**
 
 This is the default behavior in v2.
+
+
+### Set upstream
+
+**v2**
+
+Use `cuo` to set the selected branch's upstream to `origin`. Use `cu<Space>` to populate the command line with `Floggit -u branch --set-upstream<Space>`.
+
+```vim
+au FileType floggraph nno <buffer> cuo :<C-U>exec flog#Format("Floggit -u branch --set-upstream origin %b")<CR>
+au FileType floggraph nno <buffer> cu<Space> :<C-U>Floggit -u branch --set-upstream<Space>
+```
