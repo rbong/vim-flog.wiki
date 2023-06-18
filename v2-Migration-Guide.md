@@ -69,7 +69,7 @@ For some changes, but not all, you will receive deprecation warnings when using 
   - `:Floggit` now has many capabilities of `flog#Exec()` through flags (see [Updated Commands](#updated-commands))
 - The internal Flog API has been restructured
   - Most functions will not give deprecation warnings since v2 is a complete refactor
-  - Please see [ftplugin/floggraph.vim](https://github.com/rbong/vim-flog/blob/dev/ftplugin/floggraph.vim) for updated examples
+  - Please see [ftplugin/floggraph.vim](https://github.com/rbong/vim-flog/blob/master/ftplugin/floggraph.vim) for updated examples
 
 ## Updated User Autocommands
 
