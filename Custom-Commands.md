@@ -11,7 +11,7 @@ augroup flog
 augroup END
 ```
 
-**v2**
+**v2+**
 
 ```vim
 augroup flog
@@ -34,7 +34,7 @@ Fixup commits are automatically applied to other commits when running `git rebas
 autocmd FileType floggraph nno <buffer> cf :<C-U>call flog#run_command('Git commit -m "fixup! %h"', 0, 1)<CR>
 ```
 
-**v2**
+**v2+**
 
 ```vim
 autocmd FileType floggraph nno <buffer> cf :<C-U>exec flog#Format('Floggit commit -m "fixup! %h"')<CR>
@@ -51,7 +51,7 @@ autocmd FileType floggraph nno <buffer> cv :<C-U>call flog#run_command("Git rese
 autocmd FileType floggraph nno <buffer> cV :<C-U>call flog#run_command("Git reset --hard %h", 0, 1)<CR>
 ```
 
-**v2**
+**v2+**
 
 ```vim
 autocmd FileType floggraph nno <buffer> cv :<C-U>exec flog#Format("Floggit reset --mixed %h")<CR>
@@ -68,7 +68,7 @@ This changes the `cm` binding to automatically merge the first local branch unde
 autocmd FileType floggraph nno <buffer> cm :<C-U>call flog#run_command('Git merge %l --no-ff', 0, 1)<CR>
 ```
 
-**v2**
+**v2+**
 
 ```vim
 autocmd FileType floggraph nno <buffer> cm :<C-U>exec flog#Format('Floggit merge %l --no-ff')<CR>
@@ -86,9 +86,9 @@ autocmd FileType floggraph nno <buffer> <silent> ]r :<C-U>call flog#next_ref()<C
 autocmd FileType floggraph nno <buffer> <silent> [r :<C-U>call flog#previous_ref()<CR>
 ```
 
-**v2**
+**v2+**
 
-This is the default behavior in v2.
+This is the default behavior in v2+.
 
 
 ### Set upstream
@@ -97,7 +97,7 @@ Use `cuo` to set the selected branch's upstream to `origin`. Mnemonic: change up
 
 Use `cu<Space>` to populate the command line with `Floggit branch --set-upstream-to<Space>`. Mnemonic: change upstream.
 
-**v2**
+**v2+**
 
 ```vim
 au FileType floggraph nno <buffer> cuo :<C-U>exec flog#Format("Floggit branch --set-upstream-to origin %l")<CR>
